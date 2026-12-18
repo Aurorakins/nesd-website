@@ -25,6 +25,15 @@
     background-image: url('../img/carousel-background.jpg');
 }
 
+/* NESD: carousel headings and bullets in normal case (the theme forces all caps with wide letter spacing) */
+.home-carousel h1,
+.home-carousel h2,
+.home-carousel p,
+.home-carousel li {
+    text-transform: none;
+    letter-spacing: 0.02em;
+}
+
 .box-image-text .image {
     min-height: 190px;
     max-height: 190px;

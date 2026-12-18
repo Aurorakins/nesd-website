@@ -22,7 +22,7 @@ laboratories, pharmacies, blood banks, and other healthcare facilities across th
 * **Available around the clock.** Nights, weekends, and holidays included.
 * **Handled at the right temperature.** Every shipment is packed according to its temperature requirements.
 * **Trained couriers.** Every courier completes hands-on training before running a route.
-* **Regional reach.** Established routes in Connecticut, Massachusetts, New York, New Jersey, and Rhode Island.
+* **Regional reach.** Established routes in Connecticut, Massachusetts, New York, New Jersey, Rhode Island, and New Hampshire.
 * **Competitive pricing.** Dependable, around-the-clock service at rates that fit your budget, with pricing for both one-time deliveries and recurring routes.
 
 Moving lab specimens or tissue samples? See our [lab specimen transport](../lab-specimen-transport/) service.

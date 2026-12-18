@@ -27,7 +27,7 @@ sample represents a patient waiting on a result, and they handle each one that w
 ### Routes that fit your schedule
 
 Set up a recurring route between your collection sites and your lab, or call us for a one-time pickup.
-We run established routes in Connecticut, Massachusetts, New York, New Jersey, and Rhode Island, and we're
+We run established routes in Connecticut, Massachusetts, New York, New Jersey, Rhode Island, and New Hampshire, and we're
 available 24 hours a day, 7 days a week.
 
 Need to move something other than specimens? See our [time-critical medical deliveries](../time-critical-deliveries/).
