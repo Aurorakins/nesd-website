@@ -10,7 +10,7 @@ order or on a schedule that works for you.
 ### How it works
 
 * **Packaged and ready to use.** Your dry ice comes in 10 lb or 20 lb containers, and the containers are included with your delivery.
-* **Any quantity.** Order one container or several.
+* **10 lb minimum.** Orders start at 10 lb (one container), and you can order as many containers as you need.
 * **Same-day or scheduled delivery.** Call for a delivery today, or set up regular deliveries.
 * **Warehouse pickup.** Prefer to pick it up yourself? Collect your order from our warehouse at 1127 S Broad St, Wallingford, CT.
 
