@@ -1,12 +1,80 @@
-{{/* NESD override of the theme's partials/contact.html: Formspree contact form removed
-     (a different contact method is planned). Page content + address + map remain. */}}
+{{/* NESD override of the theme's partials/contact.html. Page text and the contact form on the left,
+     address on the right, map below. The form posts to /api/contact, handled by worker/index.js. */}}
 <div class="container" id="contact">
     <div class="row">
         <div class="col-md-8">
             <section>
                 {{ .Content }}
             </section>
+
+            <section>
+                <div class="heading">
+                    <h3>Send us a message</h3>
+                </div>
+
+                <form class="nesd-form" method="post" action="/api/contact">
+                    <div class="form-fields">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="name">Name *</label>
+                                    <input type="text" class="form-control" name="name" id="name" autocomplete="name" maxlength="200" required>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="email">Email *</label>
+                                    <input type="email" class="form-control" name="email" id="email" autocomplete="email" maxlength="200" required>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="phone">Phone</label>
+                                    <input type="tel" class="form-control" name="phone" id="phone" autocomplete="tel" maxlength="50">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="company">Company / organization</label>
+                                    <input type="text" class="form-control" name="company" id="company" autocomplete="organization" maxlength="200">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="service">Service you're interested in</label>
+                                    <select class="form-control" name="service" id="service">
+                                        <option value="">Choose a service</option>
+                                        <option>Lab specimen transport</option>
+                                        <option>Time-critical medical delivery</option>
+                                        <option>Dry ice - large quantity</option>
+                                        <option>Dry ice - small quantity</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Preferred contact method</label>
+                                    <div>
+                                        <label class="radio-inline"><input type="radio" name="contact_method" value="Email" checked> Email</label>
+                                        <label class="radio-inline"><input type="radio" name="contact_method" value="Phone"> Phone</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label for="message">Message *</label>
+                                    <textarea class="form-control" name="message" id="message" rows="6" maxlength="5000" required></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{ partial "form-footer.html" (dict "button" "Send message" "icon" "far fa-envelope" "site" .Site) }}
+                    </div>
+                </form>
+            </section>
         </div>
+
         <div class="col-md-4">
             {{ with .Site.Params.address }}
             <section>

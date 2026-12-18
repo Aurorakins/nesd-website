@@ -91,8 +91,20 @@ disableKinds = ["taxonomy", "term"]
 [[menu.main]]
     identifier = "contact"
     name       = "Contact"
-    url        = "/contact/"
+    url        = ""
     weight     = 7
+
+[[menu.main]]
+    name       = "Contact Us"
+    url        = "/contact/"
+    weight     = 1
+    parent     = "contact"
+
+[[menu.main]]
+    name       = "Employment"
+    url        = "/employment/"
+    weight     = 2
+    parent     = "contact"
 
 
 # Top bar social links menu
@@ -144,6 +156,11 @@ disableKinds = ["taxonomy", "term"]
     logo = "img/NESDLogo-SVG.svg"
     logo_small = "img/NESDLogo-SVG.svg"
     contact_url = "contact/"
+
+    # Cloudflare Turnstile spam check on the contact and employment forms. Paste the widget's *site key*
+    # here (it's public). Its *secret key* goes in the Cloudflare dashboard as TURNSTILE_SECRET_KEY.
+    # Leave empty to turn the check off; set both or neither.
+    turnstile_site_key = "0x4AAAAAAG2jFGC40RUoCkzi"
     address = """<p class="text-uppercase"><strong>New England Same Day LLC</strong>
         <br>1127 S Broad St
         <br>Wallingford, CT

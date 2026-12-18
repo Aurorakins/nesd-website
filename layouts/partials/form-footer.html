@@ -1,0 +1,22 @@
+{{/* NESD: shared end of the contact and employment forms: honeypot, Turnstile spam check, status message
+     and Send button. Call with (dict "button" "Send message" "icon" "far fa-envelope" "site" .Site).
+     Submissions are handled by worker/index.js; static/js/forms.js sends them without leaving the page. */}}
+
+{{/* Honeypot: hidden from people, bots fill it in and get ignored. */}}
+<div class="form-honeypot" aria-hidden="true">
+    <label for="website">Leave this field empty</label>
+    <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+</div>
+
+{{ with .site.Params.turnstile_site_key }}
+<div class="form-group">
+    <div class="cf-turnstile" data-sitekey="{{ . }}"></div>
+</div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{{ end }}
+
+<div class="form-status" role="status" aria-live="polite"></div>
+
+<div class="text-center">
+    <button type="submit" class="btn btn-template-main"><i class="{{ .icon }}"></i> {{ .button }}</button>
+</div>

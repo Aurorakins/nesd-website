@@ -1,8 +1,28 @@
 {
   "name": "nesd-website",
   "compatibility_date": "2026-11-19",
+  // Handles the contact and employment forms (/api/*). Everything else is served straight from ./public.
+  "main": "worker/index.js",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Sends the form emails through Cloudflare Email Service. The binding may only send to the addresses
+  // listed here; each must also be a verified destination address in the Cloudflare dashboard.
+  // If you change CONTACT_TO or EMPLOYMENT_TO below, add the new address here too.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_destination_addresses": ["chris@newenglandsameday.com"]
+    }
+  ],
+  // Form email settings. TURNSTILE_SECRET_KEY is a secret: set it in the Cloudflare dashboard, never
+  // here. See worker/index.js for what each one does.
+  "vars": {
+    "CONTACT_TO": "chris@newenglandsameday.com",
+    "EMPLOYMENT_TO": "chris@newenglandsameday.com",
+    "MAIL_FROM": "NESD Website <website@newenglandsameday.com>"
   }
 }

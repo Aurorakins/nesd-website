@@ -11,3 +11,8 @@
 
 <!-- owl carousel -->
 <script src="{{ "js/owl.carousel.min.js" | relURL }}"></script>
+
+{{/* NESD: contact and employment forms */}}
+{{ if in (slice "contact" "employment") .Params.id }}
+<script src="{{ "js/forms.js" | relURL }}"></script>
+{{ end }}

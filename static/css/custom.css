@@ -60,6 +60,37 @@
     text-decoration: none;
 }
 
+/* NESD: contact and employment forms */
+.nesd-form .form-honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.nesd-form .radio-inline,
+.nesd-form .checkbox-inline {
+    font-weight: normal;
+    margin-right: 10px;
+}
+
+.nesd-form .radio-inline + .radio-inline,
+.nesd-form .checkbox-inline + .checkbox-inline {
+    margin-left: 0;
+}
+
+.nesd-form .form-status:empty {
+    display: none;
+}
+
+.employment-sidebar {
+    background: #f7f7f7;
+    border-top: 3px solid var(--primary-accent);
+    padding: 10px 20px 15px;
+    margin-top: 20px;
+}
+
 /* NESD: map embed on the contact page */
 #map-embed .map-link {
     padding: 20px 0 40px;
