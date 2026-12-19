@@ -12,8 +12,8 @@
 //   EMAIL                 binding - send_email binding; its allowed_destination_addresses must include
 //                                   CONTACT_TO and EMPLOYMENT_TO, and each must be a verified destination
 //   TURNSTILE_SECRET_KEY  secret  - Cloudflare Turnstile secret key (spam check; skipped if not set)
-//   CONTACT_TO            var     - where contact form messages go
-//   EMPLOYMENT_TO         var     - where courier applications go
+//   CONTACT_TO            var     - where contact form messages go (several: separate with commas)
+//   EMPLOYMENT_TO         var     - where courier applications go (several: separate with commas)
 //   MAIL_FROM             var     - sender address, on the domain onboarded in Email Service > Email Sending
 //   DRY_RUN               var     - "true" logs emails instead of sending them (testing only)
 
@@ -184,9 +184,15 @@ async function handleForm(formName, request, env) {
     values[field.name] = value;
   }
 
+  // CONTACT_TO / EMPLOYMENT_TO can list several addresses separated by commas; each gets its own copy.
+  const recipients = String(env[form.toVar] || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
   const email = {
     from: parseAddress(env.MAIL_FROM),
-    to: env[form.toVar],
+    to: recipients,
     replyTo: values.email,
     subject: oneLine(form.subject(values)),
     text: emailText(form, values),
@@ -198,19 +204,28 @@ async function handleForm(formName, request, env) {
     console.log("DRY_RUN email:", JSON.stringify({ ...email, attachments: attachments.map((a) => a.filename) }));
     return reply(request, 200, successMessage(formName));
   }
-  if (!env.EMAIL || !env.MAIL_FROM || !env[form.toVar]) {
+  if (!env.EMAIL || !env.MAIL_FROM || recipients.length === 0) {
     console.error("Form email is not configured: need the EMAIL send_email binding, MAIL_FROM and " + form.toVar);
     return reply(request, 500, "Sorry, our form isn't working right now. Please call us at (860) 328-0585.");
   }
 
-  try {
-    await env.EMAIL.send(email);
-  } catch (err) {
-    // err.code is an Email Service code such as E_RECIPIENT_NOT_ALLOWED or E_SENDER_DOMAIN_NOT_AVAILABLE
-    console.error("Email Service error", err && err.code, err && err.message);
+  // A separate copy to each recipient, so one bad address (e.g. not yet verified) doesn't stop the others.
+  // The visitor sees success if at least one copy was sent; failures are only logged.
+  const results = await Promise.allSettled(recipients.map((to) => env.EMAIL.send({ ...email, to })));
+  let sentCount = 0;
+  results.forEach((result, i) => {
+    if (result.status === "fulfilled") {
+      sentCount++;
+    } else {
+      // err.code is an Email Service code such as E_RECIPIENT_NOT_ALLOWED or E_SENDER_DOMAIN_NOT_AVAILABLE
+      const err = result.reason;
+      console.error("Email Service error sending to", recipients[i], err && err.code, err && err.message);
+    }
+  });
+
+  if (sentCount === 0) {
     return reply(request, 502, "Sorry, your message didn't go through. Please try again or call us at (860) 328-0585.");
   }
-
   return reply(request, 200, successMessage(formName));
 }
 
